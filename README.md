@@ -14,12 +14,10 @@ The **default branch (`maint-3.10`)** contains all three blocks and the `gs_*` s
 
 # Build dependencies
 - **GNU Radio 3.10** + a C++/CMake toolchain (`pybind11`, `boost`, `doxygen`, `pygccxml`).
-- The Sandia Labs OOT modules, built against GNU Radio 3.10 at the same install prefix: **`gr-pdu_utils`**, **`gr-fhss_utils`**, and their transitive dep **`gr-timing_utils`**. On **Boost ≥ 1.87** (Arch, Debian 13, Ubuntu 25.10+), upstream `gr-timing_utils` won't compile — use the Asio-ported fork branch [`BitBangingBytes/gr-timing_utils@gridstream-maint-3.10`](https://github.com/BitBangingBytes/gr-timing_utils/tree/gridstream-maint-3.10).
+- The Sandia Labs OOT modules, built against GNU Radio 3.10 at the same install prefix: **`gr-pdu_utils`**, **`gr-fhss_utils`**, and their transitive deps **`gr-timing_utils`** and **`gr-sandia_utils`** (build order: pdu_utils → sandia_utils → timing_utils → fhss_utils). On **Boost ≥ 1.87** (Arch, Ubuntu 25.10+; verified on Ubuntu 26.04 with Boost 1.90) the upstream `gr-timing_utils` and `gr-sandia_utils` won't compile. Use these fork branches instead: [`BitBangingBytes/gr-timing_utils@gridstream-maint-3.10`](https://github.com/BitBangingBytes/gr-timing_utils/tree/gridstream-maint-3.10) (Asio port) and [`BitBangingBytes/gr-sandia_utils@fix/boost-1.90-get-child`](https://github.com/BitBangingBytes/gr-sandia_utils/tree/fix/boost-1.90-get-child). Older Boost (Ubuntu 22.04/24.04, Debian 13) builds upstream as-is.
 - **Optional:** `gmplot` + `simplekml` — only for the `google_map` / `google_earth` visualization blocks. The core decode blocks import without them.
 
 Build: `cmake -B build -DCMAKE_INSTALL_PREFIX=/usr && cmake --build build -j && sudo cmake --build build -t install && sudo ldconfig`.
-
-For the full receive-only RF monitoring stack that drives these blocks, see [hopstream](https://github.com/BitBangingBytes/hopstream) (tier-1 flowgraph) and [hopstack](https://github.com/BitBangingBytes/hopstack) (umbrella + INSTALL.md).
 
 # Network ID and the per-network CRC
 Each GridStream network is identified by a 16-bit **Network ID (NetID)** — the value a utility's
